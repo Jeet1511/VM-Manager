@@ -1,13 +1,13 @@
 # VM Xposed
 
-Art direction: An instrument panel for provisioning a guest machine.
+Three expandable steps control an exploded view of a virtual machine. The guest image, processor and base move apart with the selected step. Closing the active step assembles the machine.
 
-A machine room with graphite panels, an amber signal color, and the project’s existing app mark. The hero is a sample provisioning sequence. Each step corresponds to an existing Electron workflow. The public page is static and runs separately from the desktop process.
+## Assets
 
-| Commitment | Browser check | State |
-| --- | --- | --- |
-| Inspect a walkthrough | Expand each of the three stages using a keyboard | Verified |
-| Reach Windows installer files and setup instructions | Verify both target repository paths | Verified |
-| Read the page on desktop and mobile | Check typography, assets, focus, and overflow | Verified |
+The diagram uses CSS transforms and inline SVG. The site folder includes the app mark, DM Sans and Geist Mono.
 
-Desktop and 390 px mobile layouts were captured in Chrome. The provisioning walkthrough, keyboard controls and installer repository path were checked. VM creation requires VirtualBox. The repository includes a [desktop capture](./docs/portfolio-preview.webp).
+## Verification
+
+Keyboard and pointer navigation worked in Chrome. The XML editor passed 63 checks. No virtual machine was provisioned.
+
+The [desktop preview](./docs/portfolio-preview.webp) and the 390 px mobile layout were captured with reduced motion. Chrome checks also covered the normal animation settings and narrow layouts down to 320 px.
