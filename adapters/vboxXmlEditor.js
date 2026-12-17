@@ -294,7 +294,7 @@ function _findAllElements(xml, tagName) {
       endIndex: found.endIndex + offset
     });
 
-    const nextSearchStart = found.endIndex - offset;
+    const nextSearchStart = found.endIndex;
     if (nextSearchStart >= remaining.length) break;
     offset += nextSearchStart;
     remaining = remaining.substring(nextSearchStart);

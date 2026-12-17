@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1b18">
+  <meta name="description" content="VM Xposed is a Windows desktop tool for setting up VirtualBox guests through a guided workflow.">
+  <title>VM Xposed — A guided VirtualBox setup</title>
+  <link rel="icon" type="image/png" href="./vm-xposed-mark.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell topbar">
+    <a class="brand" href="./"><img src="./vm-xposed-mark.png" alt="" width="32" height="32">VM Xposed</a>
+    <nav aria-label="Primary"><a href="#workflow">Workflow</a><a href="https://github.com/Jeet1511/VM-Manager">Source ↗</a></nav>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="caption">Windows desktop · VirtualBox</p>
+        <h1 id="title">Build your next virtual machine.</h1>
+        <p class="lead">Choose a guest operating system, size the machine, and follow the setup from one desktop tool.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/Jeet1511/VM-Manager/tree/main/Installer">Windows installers ↗</a>
+          <a href="https://github.com/Jeet1511/VM-Manager#run-from-source">Run from source ↗</a>
+        </div>
+      </div>
+      <section class="instrument" id="workflow" aria-labelledby="workflow-heading">
+        <header><span class="dot" aria-hidden="true"></span><h2 id="workflow-heading">Provisioning walkthrough</h2></header>
+        <div class="instrument-body">
+          <p class="caption">Sample guest · Ubuntu</p>
+          <details open name="provision">
+            <summary>Select a guest image</summary>
+            <p>Choose an OS catalog entry or use a compatible local image. The app can download supported catalog images and verify a checksum when one is available.</p>
+          </details>
+          <details name="provision">
+            <summary>Set machine resources</summary>
+            <p>Choose memory, processor, and disk settings before provisioning the guest in VirtualBox.</p>
+          </details>
+          <details name="provision">
+            <summary>Install and configure</summary>
+            <p>Follow setup progress. Supported guests can use unattended configuration and optional shared folders or Guest Additions.</p>
+          </details>
+        </div>
+      </section>
+    </section>
+    <section class="system" aria-labelledby="system-heading">
+      <h2 id="system-heading">Inside the desktop app</h2>
+      <div><strong>Electron renderer</strong><p>The wizard and dashboard read progress and expose setup controls.</p></div>
+      <div><strong>Node.js orchestrator</strong><p>The desktop process validates inputs and coordinates provisioning.</p></div>
+      <div><strong>VirtualBox adapter</strong><p>VBoxManage provides host checks and guest configuration.</p></div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>VM Xposed by Jeet Mondal</span><a href="https://github.com/Jeet1511/VM-Manager/blob/main/ARCHITECTURE.md">Architecture ↗</a></footer>
+</body>
+</html>
