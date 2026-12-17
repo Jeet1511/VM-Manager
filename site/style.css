@@ -74,7 +74,7 @@ main {
   padding: 6vh 0;
 }
 h1 {
-  font-size: clamp(72px, min(7.6vw, 12vh), 132px);
+  font-size: clamp(52px, 6.15vw, 112px);
   line-height: 0.93;
   font-weight: 600;
   letter-spacing: -0.077em;
@@ -90,7 +90,7 @@ p {
   font-size: 17px;
 }
 .downloads {
-  gap: 24px;
+  gap: 16px 24px;
   flex-wrap: wrap;
   font-size: 15px;
   letter-spacing: -0.25px;
@@ -111,6 +111,40 @@ p {
   transform: translateY(-3px);
   background: #0d38b0;
   color: white;
+}
+.intro .download-meta,
+.intro .download-requirements {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+.download-meta {
+  font-family: Geist, monospace;
+}
+.intro .download-requirements {
+  margin-top: 5px;
+}
+.download-requirements a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+#workflow h2 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  border-top: 1px solid #bec9d8;
+  padding: 20px 0 30px;
+  color: #495b71;
+  font-size: 14px;
 }
 #workflow {
   padding-bottom: 5vh;
@@ -389,16 +423,14 @@ details p {
   .intro p {
     max-width: 90%;
   }
-  h1 {
-    font-size: 7.9vw;
-  }
 }
 @media (max-width: 760px) {
   header {
     padding: 18px 0;
   }
-  nav a:first-child {
-    display: none;
+  nav {
+    gap: 12px;
+    font-size: 13px;
   }
   main {
     display: flex;
@@ -414,13 +446,7 @@ details p {
     max-width: 440px;
   }
   h1 {
-    font-size: min(13vw, 80px);
-  }
-  h1 br:last-child {
-    display: none;
-  }
-  em {
-    white-space: normal;
+    font-size: clamp(42px, 10.7vw, 72px);
   }
   #workflow {
     max-width: none;
@@ -437,7 +463,8 @@ details p {
     font-size: 10px;
   }
   .brand {
-    font-size: 20px;
+    font-size: 19px;
+    gap: 6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

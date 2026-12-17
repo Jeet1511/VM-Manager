@@ -19,26 +19,23 @@
         ><img src="./vm-xposed-mark.png" alt="" width="34" height="34" />VM
         Xposed</a
       >
-      <nav aria-label="Documentation">
-        <a
-          href="https://github.com/Jeet1511/VM-Manager/blob/main/ARCHITECTURE.md"
-          >Architecture ↗</a
-        ><a href="https://github.com/Jeet1511/VM-Manager">GitHub ↗</a>
+      <nav aria-label="Site">
+        <a href="#workflow">How it works</a>
+        <a href="https://github.com/Jeet1511/VM-Manager">GitHub ↗</a>
       </nav>
     </header>
     <main id="main">
       <div class="intro">
-        <h1>
-          VirtualBox<br />setup, <em>layer <br />by layer.</em>
-        </h1>
+        <h1>Set up a<br /><em>VirtualBox VM.</em></h1>
         <p>
-          Build a guest machine on Windows. Pick an image, allocate hardware and
-          follow installation from one desktop app.
+          VM Xposed is a Windows app for creating VirtualBox guests. Choose an
+          OS image, set memory and storage, and track installation in one
+          window.
         </p>
         <div class="downloads">
           <a
             class="primary"
-            href="https://github.com/Jeet1511/VM-Manager/tree/main/Installer"
+            href="https://github.com/Jeet1511/VM-Manager/releases/download/v1.1.43/VM-Xposed-Setup-v1.1.43.exe"
             ><svg
               width="18"
               height="18"
@@ -49,11 +46,19 @@
               <path
                 d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"
               /></svg
-            >Windows installers</a
-          ><a href="https://github.com/Jeet1511/VM-Manager#run-from-source"
-            >Run from source ↗</a
+            >Download for Windows</a
+          ><a href="https://github.com/Jeet1511/VM-Manager/releases/tag/v1.1.43"
+            >Release notes ↗</a
           >
         </div>
+        <p class="download-meta">v1.1.43 · Windows x64 · 91 MB .exe</p>
+        <p class="download-requirements">
+          Requires
+          <a href="https://www.virtualbox.org/wiki/Downloads"
+            >Oracle VirtualBox</a
+          >
+          on your PC.
+        </p>
       </div>
       <div class="assembly" aria-hidden="true">
         <div class="machine">
@@ -84,7 +89,8 @@
         </div>
         <span id="figure">01 / Guest image</span>
       </div>
-      <section id="workflow" aria-label="Setup walkthrough">
+      <section id="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">How it works</h2>
         <details name="stage" open>
           <summary>
             <span aria-hidden="true">01</span> <b>Select a guest image</b>
@@ -114,5 +120,16 @@
         </details>
       </section>
     </main>
+    <footer>
+      <a href="https://github.com/Jeet1511/VM-Manager#run-from-source"
+        >Run from source ↗</a
+      >
+      <a href="https://github.com/Jeet1511/VM-Manager/blob/main/ARCHITECTURE.md"
+        >Architecture ↗</a
+      >
+      <a href="https://github.com/Jeet1511/VM-Manager/releases"
+        >All releases ↗</a
+      >
+    </footer>
   </body>
 </html>
