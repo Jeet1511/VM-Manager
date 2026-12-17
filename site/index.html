@@ -60,38 +60,85 @@
           on your PC.
         </p>
       </div>
-      <div class="assembly" aria-hidden="true">
-        <div class="machine">
-          <div class="plate base">
-            <div class="vent"></div>
-            <i></i>
-          </div>
-          <div class="plate chip">
-            <div class="cpu"></div>
-            <i></i>
-          </div>
-          <div class="plate lid">
-            <div class="etch">
-              <svg
-                viewBox="0 0 120 120"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="7"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M60 7 108 34 108 86 60 113 12 86 12 34Z M12 34 60 61 108 34 M60 61V113 M36 20 84 47V74 L60 88 36 74V48L84 20"
-                />
-              </svg>
+      <section
+        class="assembly"
+        aria-label="Interactive virtual machine"
+        data-stage="0"
+      >
+        <div class="viewer-head">
+          <span id="figure">Guest image</span>
+        </div>
+        <div class="scene" aria-hidden="true">
+          <div class="scene-orbit"></div>
+          <div class="scene-halo"></div>
+          <div class="pivot">
+            <div class="machine">
+              <div class="plate base">
+                <div class="vent"></div>
+                <i></i>
+              </div>
+              <div class="plate chip">
+                <div class="cpu"></div>
+                <i></i>
+              </div>
+              <div class="plate lid">
+                <div class="etch">
+                  <svg
+                    viewBox="0 0 120 120"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="7"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M60 7 108 34 108 86 60 113 12 86 12 34Z M12 34 60 61 108 34 M60 61V113 M36 20 84 47V74 L60 88 36 74V48L84 20"
+                    />
+                  </svg>
+                </div>
+                <i></i>
+              </div>
             </div>
-            <i></i>
           </div>
         </div>
-        <span id="figure">01 / Guest image</span>
-      </div>
+        <div class="viewer-controls" hidden>
+          <div
+            class="stage-controls"
+            role="group"
+            aria-label="Preview setup step"
+          >
+            <button
+              type="button"
+              data-step="image"
+              aria-pressed="true"
+              aria-controls="step-image"
+            >
+              Image
+            </button>
+            <button
+              type="button"
+              data-step="resources"
+              aria-pressed="false"
+              aria-controls="step-resources"
+            >
+              Resources
+            </button>
+            <button
+              type="button"
+              data-step="install"
+              aria-pressed="false"
+              aria-controls="step-install"
+            >
+              Install
+            </button>
+          </div>
+          <button class="replay" type="button">
+            <span aria-hidden="true">↻</span> Replay
+          </button>
+        </div>
+      </section>
       <section id="workflow" aria-labelledby="workflow-title">
         <h2 id="workflow-title">How it works</h2>
-        <details name="stage" open>
+        <details name="stage" id="step-image" open>
           <summary>
             <span aria-hidden="true">01</span> <b>Select a guest image</b>
           </summary>
@@ -100,7 +147,7 @@
             downloads include checksum verification when available.
           </p>
         </details>
-        <details name="stage">
+        <details name="stage" id="step-resources">
           <summary>
             <span aria-hidden="true">02</span> <b>Set machine resources</b>
           </summary>
@@ -109,7 +156,7 @@
             creates your VirtualBox guest.
           </p>
         </details>
-        <details name="stage">
+        <details name="stage" id="step-install">
           <summary>
             <span aria-hidden="true">03</span> <b>Install and configure</b>
           </summary>

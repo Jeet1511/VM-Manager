@@ -192,52 +192,180 @@ details p {
   animation: expand 0.33s ease-out;
 }
 .assembly {
+  --accent: #77caff;
+  --glow: #2189ff65;
   grid-area: 1/2/3/3;
+  align-self: center;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  margin-block: 24px;
+  border: 1px solid #254774;
+  border-radius: 28px;
+  overflow: hidden;
+  color: #e5eeff;
+  background: linear-gradient(155deg, #162e52, #0b1932 55%, #080e1e);
+  box-shadow: 0 25px 50px -27px #1029498c;
+}
+.assembly[data-stage='1'] {
+  --accent: #c7b6ff;
+  --glow: #805bff73;
+}
+.assembly[data-stage='2'] {
+  --accent: #84f1d8;
+  --glow: #209d9173;
+}
+.viewer-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 61px;
+  padding: 12px 22px;
+  border-bottom: 1px solid #aacbff27;
+}
+#figure {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font:
+    500 12px/1.5 Geist,
+    monospace;
+}
+#figure::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+.scene {
   position: relative;
   display: grid;
   place-items: center;
-  isolation: isolate;
-  background: radial-gradient(closest-side, #a8d9ff85, transparent);
+  min-height: clamp(355px, 36vw, 535px);
+  perspective: 1350px;
 }
-.assembly:before {
+.scene::before {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      30deg,
-      #4c75a533 1px,
-      transparent 1px,
-      transparent 49%,
-      #4c75a533 50%,
-      transparent 51%
-    ),
-    linear-gradient(
-      -30deg,
-      #4c75a533 1px,
-      transparent 1px,
-      transparent 49%,
-      #4c75a533 50%,
-      transparent 51%
-    );
-  background-size: 96px 56px;
-  mask-image: radial-gradient(ellipse, #000 30%, transparent 73%);
+  background-image:
+    linear-gradient(30deg, transparent 49%, #81afff2f 50%, transparent 51%),
+    linear-gradient(-30deg, transparent 49%, #81afff2f 50%, transparent 51%);
+  background-size: 82px 47px;
+  mask-image: radial-gradient(ellipse, #000, transparent 73%);
 }
-#figure {
+.scene::after {
+  content: '';
   position: absolute;
-  bottom: 9%;
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at var(--glow-x, 52%) var(--glow-y, 50%),
+    var(--glow),
+    transparent 66%
+  );
+}
+.scene-orbit,
+.scene-halo {
+  position: absolute;
+  width: 84%;
+  aspect-ratio: 2.7;
+  top: 58%;
+  border: 1px solid #a9d1ff47;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.scene-orbit {
+  outline: 1px solid #84bcff29;
+  outline-offset: 10px;
+}
+.scene-halo {
+  border-color: var(--accent);
+  opacity: 0;
+}
+.pivot {
+  position: relative;
+  pointer-events: none;
+  width: min(54%, 365px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: translateY(-3%) rotateX(var(--lean-x, 0deg))
+    rotateY(var(--lean-y, 0deg));
+  transition: transform 0.28s cubic-bezier(0.2, 0.72, 0.2, 1);
 }
 .machine {
-  width: 62%;
+  width: 100%;
   aspect-ratio: 1;
   position: relative;
   container-type: inline-size;
   transform-style: preserve-3d;
   transform: rotateX(56deg) rotateZ(-43deg);
-  animation: assemble 1.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.viewer-controls[hidden] {
+  display: none;
+}
+.viewer-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 15px;
+  border-top: 1px solid #aacbff27;
+  background: #0b152a;
+}
+.stage-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.viewer-controls button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 39px;
+  padding: 7px 11px;
+  background: transparent;
+  color: #b9cce4;
+  font:
+    650 13px/1.35 DM,
+    sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.viewer-controls button:hover {
+  color: white;
+  background: #223957;
+}
+.viewer-controls button[aria-pressed='true'] {
+  color: var(--accent);
+  background: #192d4b;
+  border-color: #77b6ef57;
+}
+.viewer-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.replay span {
+  display: inline-block;
+  margin-right: 3px;
+  font-size: 17px;
+  line-height: 0.8;
+  transition: transform 0.38s ease;
+}
+.replay:hover span {
+  transform: rotate(-90deg);
 }
 .machine:before {
   content: '';
@@ -246,7 +374,7 @@ details p {
   background: #12356e75;
   filter: blur(32px);
   border-radius: 15%;
-  transform: translateZ(-44cqw);
+  transform: translateZ(-48cqw);
 }
 .plate {
   position: absolute;
@@ -295,6 +423,8 @@ details p {
 }
 .base {
   --z: -30cqw;
+  --packed: -7cqw;
+  --separation-delay: 0ms;
   background: linear-gradient(140deg, #162d48, #315274 60%, #05122b);
 }
 .vent {
@@ -310,6 +440,8 @@ details p {
 }
 .chip {
   --z: -6cqw;
+  --packed: 0cqw;
+  --separation-delay: 90ms;
   background:
     repeating-linear-gradient(90deg, transparent 0 4%, #ffffff42 4.2% 4.4%),
     linear-gradient(120deg, #adc1dc, #f8fdff 37%, #7498bb);
@@ -334,7 +466,9 @@ details p {
   color: #d9ecff;
 }
 .lid {
-  --z: 33cqw;
+  --z: 30cqw;
+  --packed: 7cqw;
+  --separation-delay: 180ms;
   background: linear-gradient(
     125deg,
     #90d1ffbb,
@@ -377,23 +511,31 @@ details p {
   color: white;
   filter: drop-shadow(2px 6px 3px #1639b877);
 }
-.assembly[data-stage='1'] .lid,
+.assembly[data-stage='0'] .lid {
+  box-shadow:
+    inset 0 0 4cqw white,
+    0 0 0 0.7cqw var(--accent),
+    0 0 9cqw var(--glow);
+}
+.assembly[data-stage='1'] .lid {
+  --z: 43cqw;
+}
 .assembly[data-stage='2'] .lid {
-  --z: 44cqw;
+  --z: 48cqw;
 }
 .assembly[data-stage='1'] .chip {
   --z: 3cqw;
   box-shadow:
-    0 0 0 1.4cqw #175bff,
-    0 0 10cqw #4ca5ff;
+    0 0 0 1.4cqw var(--accent),
+    0 0 10cqw var(--glow);
 }
 .assembly[data-stage='2'] .chip {
   --z: 21cqw;
 }
 .assembly[data-stage='2'] .base {
   box-shadow:
-    0 0 0 1.4cqw #175bff,
-    0 0 10cqw #4ca5ff;
+    0 0 0 1.4cqw var(--accent),
+    0 0 10cqw var(--glow);
 }
 .assembly[data-stage='-1'] .lid {
   --z: 6cqw;
@@ -401,9 +543,60 @@ details p {
 .assembly[data-stage='-1'] .base {
   --z: -16cqw;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .booting .machine {
+    animation: assemble 1.15s cubic-bezier(0.18, 0.85, 0.26, 1) both;
+  }
+  .booting .plate {
+    animation: unstack 900ms cubic-bezier(0.18, 0.85, 0.26, 1)
+      var(--separation-delay) both;
+  }
+  .booting .etch::before {
+    animation: sweep 690ms ease-out 420ms both;
+  }
+}
+.etch {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8%;
+}
+.etch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    #fff9 50%,
+    transparent 67%
+  );
+  opacity: 0;
+}
 @keyframes assemble {
   from {
-    transform: rotateX(65deg) rotateZ(-68deg) scale(0.78);
+    transform: rotateX(66deg) rotateZ(-68deg) scale(0.8);
+  }
+}
+@keyframes unstack {
+  from {
+    transform: translateZ(var(--packed));
+  }
+  to {
+    transform: translateZ(var(--z));
+  }
+}
+@keyframes sweep {
+  0% {
+    transform: translateX(-112%);
+    opacity: 0;
+  }
+  19%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(112%);
+    opacity: 0;
   }
 }
 @keyframes expand {
@@ -455,12 +648,22 @@ details p {
   .assembly {
     width: 100%;
     max-width: 490px;
-    align-self: center;
-    aspect-ratio: 1.04;
+    margin: 27px 0 10px;
   }
-  #figure {
-    bottom: 0;
-    font-size: 10px;
+  .scene {
+    min-height: clamp(239px, 71vw, 355px);
+    perspective: 1000px;
+  }
+  .viewer-head {
+    min-height: 47px;
+    padding: 10px 14px;
+  }
+  .viewer-controls {
+    padding: 9px;
+    gap: 5px;
+  }
+  .viewer-controls button {
+    padding-inline: 8px;
   }
   .brand {
     font-size: 19px;
@@ -468,6 +671,9 @@ details p {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .replay {
+    display: none;
+  }
   * {
     animation: none !important;
     transition: none !important;
